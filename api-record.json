@@ -1,0 +1,16 @@
+{
+    "Changes":  [
+                    {
+                        "ResourceRecordSet":  {
+                                                  "AliasTarget":  {
+                                                                      "DNSName":  "vibecheckr-alb-898543454.us-east-2.elb.amazonaws.com",
+                                                                      "EvaluateTargetHealth":  true,
+                                                                      "HostedZoneId":  "Z3AADJGX6KTTL2"
+                                                                  },
+                                                  "Name":  "api.vibecheckr.ca",
+                                                  "Type":  "A"
+                                              },
+                        "Action":  "UPSERT"
+                    }
+                ]
+}

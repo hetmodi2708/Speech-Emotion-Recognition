@@ -1,0 +1,38 @@
+[
+  {
+    "Name": "AWS-IpReputation",
+    "Priority": 0,
+    "Statement": { "ManagedRuleGroupStatement": { "VendorName": "AWS", "Name": "AWSManagedRulesAmazonIpReputationList" } },
+    "OverrideAction": { "None": {} },
+    "VisibilityConfig": { "SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "IpReputation" }
+  },
+  {
+    "Name": "AWS-CommonRuleSet",
+    "Priority": 1,
+    "Statement": {
+      "ManagedRuleGroupStatement": {
+        "VendorName": "AWS",
+        "Name": "AWSManagedRulesCommonRuleSet",
+        "RuleActionOverrides": [
+          { "Name": "SizeRestrictions_BODY", "ActionToUse": { "Count": {} } }
+        ]
+      }
+    },
+    "OverrideAction": { "None": {} },
+    "VisibilityConfig": { "SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "CommonRuleSet" }
+  },
+  {
+    "Name": "AWS-KnownBadInputs",
+    "Priority": 2,
+    "Statement": { "ManagedRuleGroupStatement": { "VendorName": "AWS", "Name": "AWSManagedRulesKnownBadInputsRuleSet" } },
+    "OverrideAction": { "None": {} },
+    "VisibilityConfig": { "SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "KnownBadInputs" }
+  },
+  {
+    "Name": "RateLimitPerIP",
+    "Priority": 3,
+    "Statement": { "RateBasedStatement": { "Limit": 300, "AggregateKeyType": "IP" } },
+    "Action": { "Block": {} },
+    "VisibilityConfig": { "SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "RateLimitPerIP" }
+  }
+]
