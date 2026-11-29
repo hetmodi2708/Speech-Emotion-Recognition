@@ -22,7 +22,7 @@ const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 const ALLOWED_FILE_TYPES = [".wav", ".mp3", ".webm", ".m4a", ".ogg"];
 const MAX_RECORDING_TIME = 300000; // 5 minutes in milliseconds
 const MIN_RECORDING_TIME = 3000; // 3 seconds minimum
-const REQUEST_TIMEOUT = 60000; // 60 seconds
+const REQUEST_TIMEOUT = 120000; // 120 seconds
 
 if (!API_BASE_URL) {
   throw new Error("VITE_API_URL environment variable is required");
