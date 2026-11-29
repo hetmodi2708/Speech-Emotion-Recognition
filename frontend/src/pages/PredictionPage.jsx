@@ -16,7 +16,7 @@ import { useReactMediaRecorder } from "react-media-recorder";
 import MicIcon from "@mui/icons-material/Mic";
 
 // Configuration
-const API_BASE_URL = "https://api.vibecheckr.ca";
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 // const API_BASE_URL = "http://localhost:8000";
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 const ALLOWED_FILE_TYPES = [".wav", ".mp3", ".webm", ".m4a", ".ogg"];
