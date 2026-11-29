@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "AllowCloudFrontOAC",
+    "Effect": "Allow",
+    "Principal": { "Service": "cloudfront.amazonaws.com" },
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::vibecheckr-frontend-731372489514/*",
+    "Condition": { "StringEquals": { "AWS:SourceArn": "arn:aws:cloudfront::731372489514:distribution/E2XU4DITJFUCZD" } }
+  }]
+}

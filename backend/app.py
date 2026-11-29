@@ -28,7 +28,7 @@ def health():
 # Configuration
 MAX_FILE_SIZE = 50 * 1024 * 1024  # 50MB limit
 ALLOWED_EXTENSIONS = {".wav", ".mp3", ".webm", ".m4a", ".ogg"}
-UPLOAD_DIR = "temp_uploads"
+UPLOAD_DIR = os.environ.get("UPLOAD_DIR", "temp_uploads")
 
 # Ensure upload directory exists
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -51,7 +51,7 @@ def check_ffmpeg_available():
     """Check if ffmpeg is available in the system"""
     try:
         subprocess.run(["ffmpeg", "-version"], 
-                      capture_output=True, check=True, timeout=10)
+                      capture_output=True, check=True, timeout=30)
         return True
     except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
         return False
@@ -264,9 +264,26 @@ async def health_check():
         "allowed_formats": list(ALLOWED_EXTENSIONS)
     }
 
+def warmup_models():
+    """Run one dummy prediction so the first real request is fast."""
+    try:
+        import numpy as np
+        import soundfile as sf
+        os.makedirs(UPLOAD_DIR, exist_ok=True)
+        path = os.path.join(UPLOAD_DIR, "warmup.wav")
+        sf.write(path, (np.random.randn(22050 * 4) * 0.01).astype("float32"), 22050)
+        features = preprocess_audio_file(path)
+        predict_emotion(path, features)
+        os.remove(path)
+        logger.info("Model warmup complete")
+    except Exception as e:
+        logger.warning(f"Model warmup failed: {e}")
+
 @app.on_event("startup")
 async def startup_event():
     logger.info("Starting Speech Emotion Recognition API")
+
+    warmup_models()
     
     # Check dependencies
     ffmpeg_available = check_ffmpeg_available()

@@ -4,7 +4,7 @@ tensorflow
 keras==3.10.0
 tf_keras
 librosa==0.10.1
-scikit-learn
+scikit-learn==1.7.0
 numpy
 pandas
 soundfile==0.12.1

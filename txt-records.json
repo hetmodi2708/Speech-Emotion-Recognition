@@ -1,0 +1,30 @@
+{
+    "Changes":  [
+                    {
+                        "ResourceRecordSet":  {
+                                                  "TTL":  300,
+                                                  "Name":  "_www.vibecheckr.ca",
+                                                  "Type":  "TXT",
+                                                  "ResourceRecords":  [
+                                                                          {
+                                                                              "Value":  "\"d1wl5s2xfl3l0r.cloudfront.net\""
+                                                                          }
+                                                                      ]
+                                              },
+                        "Action":  "UPSERT"
+                    },
+                    {
+                        "ResourceRecordSet":  {
+                                                  "TTL":  300,
+                                                  "Name":  "vibecheckr.ca",
+                                                  "Type":  "TXT",
+                                                  "ResourceRecords":  [
+                                                                          {
+                                                                              "Value":  "\"d1wl5s2xfl3l0r.cloudfront.net\""
+                                                                          }
+                                                                      ]
+                                              },
+                        "Action":  "UPSERT"
+                    }
+                ]
+}
